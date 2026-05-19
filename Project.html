@@ -1,0 +1,678 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maharashtra vs Andhra Pradesh</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(to right,#f9f9ff,#eef7ff);
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      padding:18px;
+      text-align:center;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 18px;
+      font-weight:600;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav a:hover{
+      color:#ffd93d;
+    }
+
+    /* HERO SECTION */
+
+    header{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1400');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:900px;
+      animation:fadeIn 1.5s ease;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero-content span{
+      color:#ffd93d;
+    }
+
+    .hero-content p{
+      font-size:1.3rem;
+      margin-bottom:30px;
+      line-height:1.8;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:linear-gradient(45deg,#ff512f,#dd2476);
+      color:white;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+    }
+
+    /* CONTAINER */
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:80px 0;
+    }
+
+    /* SECTION */
+
+    section{
+      margin-bottom:80px;
+    }
+
+    section h2{
+      text-align:center;
+      font-size:2.7rem;
+      margin-bottom:50px;
+      color:#16213e;
+      position:relative;
+    }
+
+    section h2::after{
+      content:'';
+      width:100px;
+      height:5px;
+      background:linear-gradient(to right,#ff512f,#dd2476);
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-15px;
+      border-radius:10px;
+    }
+
+    /* TABLE */
+
+    .table-box{
+      overflow-x:auto;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+    }
+
+    table th{
+      background:linear-gradient(45deg,#4facfe,#00f2fe);
+      color:white;
+      padding:18px;
+      font-size:18px;
+    }
+
+    table td{
+      padding:18px;
+      border-bottom:1px solid #eee;
+      font-size:16px;
+    }
+
+    table tr:hover{
+      background:#f4fbff;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.5s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      font-size:1.8rem;
+      margin-bottom:15px;
+      color:#ff512f;
+    }
+
+    .card-content p{
+      margin-bottom:15px;
+      line-height:1.8;
+      color:#555;
+    }
+
+    .card-content ul{
+      padding-left:20px;
+    }
+
+    .card-content li{
+      margin-bottom:10px;
+      color:#333;
+    }
+
+    /* DIFFERENT COLOR THEMES */
+
+    .orange{
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    }
+
+    .blue{
+      background:linear-gradient(135deg,#a18cd1,#fbc2eb);
+    }
+
+    .green{
+      background:linear-gradient(135deg,#84fab0,#8fd3f4);
+    }
+
+    .yellow{
+      background:linear-gradient(135deg,#fddb92,#d1fdff);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:linear-gradient(to right,#141e30,#243b55);
+      color:white;
+      text-align:center;
+      padding:50px 20px;
+    }
+
+    footer h3{
+      font-size:2rem;
+      margin-bottom:20px;
+      color:#ffd93d;
+    }
+
+    footer p{
+      margin-bottom:20px;
+      color:#ddd;
+    }
+
+    footer a{
+      color:white;
+      margin:0 15px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    footer a:hover{
+      color:#ffd93d;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:2.5rem;
+      }
+
+      .hero-content p{
+        font-size:1rem;
+      }
+
+      nav a{
+        display:inline-block;
+        margin:8px;
+        font-size:14px;
+      }
+
+      section h2{
+        font-size:2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#geography">Geography</a>
+    <a href="#economy">Economy</a>
+    <a href="#culture">Culture</a>
+    <a href="#food">Food</a>
+    <a href="#tourism">Tourism</a>
+  </nav>
+
+  <!-- HERO -->
+
+  <header>
+
+    <div class="hero-content">
+
+      <h1>
+        Maharashtra <span>vs</span> Andhra Pradesh
+      </h1>
+
+      <p>
+        Discover the beauty, culture, economy, food, tourism,
+        and traditions of two incredible Indian states through
+        this colorful interactive comparison website.
+      </p>
+
+      <a href="#overview" class="btn">
+        Explore Now
+      </a>
+
+    </div>
+
+  </header>
+
+  <div class="container">
+
+    <!-- OVERVIEW -->
+
+    <section id="overview">
+
+      <h2>Quick Overview</h2>
+
+      <div class="table-box">
+
+        <table>
+
+          <tr>
+            <th>Feature</th>
+            <th>Maharashtra</th>
+            <th>Andhra Pradesh</th>
+          </tr>
+
+          <tr>
+            <td>Capital</td>
+            <td>Mumbai</td>
+            <td>Amaravati</td>
+          </tr>
+
+          <tr>
+            <td>Largest City</td>
+            <td>Mumbai</td>
+            <td>Visakhapatnam</td>
+          </tr>
+
+          <tr>
+            <td>Language</td>
+            <td>Marathi</td>
+            <td>Telugu</td>
+          </tr>
+
+          <tr>
+            <td>Main Industries</td>
+            <td>Finance, IT, Film</td>
+            <td>Agriculture, Ports, IT</td>
+          </tr>
+
+          <tr>
+            <td>Famous Food</td>
+            <td>Vada Pav</td>
+            <td>Andhra Biryani</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- GEOGRAPHY -->
+
+    <section id="geography">
+
+      <h2>Geography</h2>
+
+      <div class="cards">
+
+        <div class="card orange">
+
+          <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Maharashtra</h3>
+
+            <p>
+              Maharashtra is known for its Western Ghats,
+              beaches, plateaus, and modern urban cities.
+            </p>
+
+            <ul>
+              <li>Konkan Coast</li>
+              <li>Western Ghats</li>
+              <li>Godavari River</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <div class="card blue">
+
+          <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Andhra Pradesh</h3>
+
+            <p>
+              Andhra Pradesh has fertile river deltas,
+              long coastlines, and scenic hill regions.
+            </p>
+
+            <ul>
+              <li>Eastern Ghats</li>
+              <li>Bay of Bengal Coast</li>
+              <li>Krishna River Delta</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ECONOMY -->
+
+    <section id="economy">
+
+      <h2>Economy</h2>
+
+      <div class="cards">
+
+        <div class="card green">
+
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Maharashtra Economy</h3>
+
+            <p>
+              Maharashtra is India's economic powerhouse with
+              strong industries in finance, IT, and film production.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card yellow">
+
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Andhra Pradesh Economy</h3>
+
+            <p>
+              Andhra Pradesh is famous for agriculture,
+              fisheries, ports, and fast-growing technology sectors.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CULTURE -->
+
+    <section id="culture">
+
+      <h2>Culture & Traditions</h2>
+
+      <div class="cards">
+
+        <div class="card blue">
+
+          <img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37059?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Maharashtra Culture</h3>
+
+            <ul>
+              <li>Ganesh Chaturthi</li>
+              <li>Lavani Dance</li>
+              <li>Marathi Theatre</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <div class="card orange">
+
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Andhra Pradesh Culture</h3>
+
+            <ul>
+              <li>Kuchipudi Dance</li>
+              <li>Temple Festivals</li>
+              <li>Telugu Heritage</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOD -->
+
+    <section id="food">
+
+      <h2>Food</h2>
+
+      <div class="cards">
+
+        <div class="card yellow">
+
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Maharashtra Food</h3>
+
+            <ul>
+              <li>Vada Pav</li>
+              <li>Pav Bhaji</li>
+              <li>Misal Pav</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <div class="card green">
+
+          <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Andhra Pradesh Food</h3>
+
+            <ul>
+              <li>Andhra Biryani</li>
+              <li>Gongura</li>
+              <li>Pesarattu</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TOURISM -->
+
+    <section id="tourism">
+
+      <h2>Tourism</h2>
+
+      <div class="cards">
+
+        <div class="card orange">
+
+          <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Maharashtra Tourism</h3>
+
+            <ul>
+              <li>Gateway of India</li>
+              <li>Ajanta Caves</li>
+              <li>Lonavala</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <div class="card blue">
+
+          <img src="https://images.unsplash.com/photo-1583391733981-849f0f1d8d87?q=80&w=1200">
+
+          <div class="card-content">
+
+            <h3>Andhra Pradesh Tourism</h3>
+
+            <ul>
+              <li>Tirupati Temple</li>
+              <li>Araku Valley</li>
+              <li>Visakhapatnam Beaches</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>Maharashtra vs Andhra Pradesh</h3>
+
+    <p>
+      A colorful comparison website showcasing the beauty and uniqueness
+      of two amazing Indian states.
+    </p>
+
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Tourism</a>
+    <a href="#">Contact</a>
+
+    <p style="margin-top:20px;">
+      © 2026 All Rights Reserved
+    </p>
+
+  </footer>
+
+</body>
+</html>
+```
